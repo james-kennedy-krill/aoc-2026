@@ -35,8 +35,8 @@ python -m pip install --upgrade pip
 
 For each day `N`, you'll see:
 
-- `dayN.md` — full puzzle story/prompt
-- `dayN.input.txt` — puzzle input data
+- `resources/dayN.md` — full puzzle story/prompt
+- `resources/dayN.input.txt` — puzzle input data
 - `originals/dayN.ipynb` — pristine starter template notebook
 - `solutions/dayN.ipynb` — your personal working copy (gitignored)
 
@@ -50,9 +50,9 @@ For each day `N`, you'll see:
 
 2. Open `solutions/dayN.ipynb` for the day you want to solve.
 3. Read the short story summary at the top to get into the theme.
-4. Click **Read full story** to open `dayN.md` if you want the complete narrative.
+4. Click **Read full story** to open `resources/dayN.md` if you want the complete narrative.
 5. Work through the notebook cells and write your own code.
-6. Use `dayN.input.txt` for the real puzzle input.
+6. Use `resources/dayN.input.txt` for the real puzzle input.
 7. Leave `originals/dayN.ipynb` unchanged so everyone has a clean starter template.
 
 `solutions/` is intentionally gitignored, so your notebook runs/notes/outputs stay local by default.
