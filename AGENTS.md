@@ -14,6 +14,7 @@
 - Start each `originals/dayN.ipynb` with:
   - A title heading for the day.
   - One short paragraph summarizing the day's story before solution work.
+  - A quick markdown link to the full story file: `[Read full story](./dayN.md)`.
 - Do not add intro text that says to see prompt/input files.
 - Do not add intro text explaining that the notebook is for learning.
 
