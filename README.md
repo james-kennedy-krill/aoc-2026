@@ -6,7 +6,8 @@ This workspace is for solving Advent of Code 2026 while learning Python through 
 
 - `dayN.md` — puzzle story/prompt text
 - `dayN.input.txt` — puzzle input
-- `dayN.ipynb` — notebook for guided work and experimentation
+- `originals/dayN.ipynb` — pristine starter notebook template
+- `dayN.ipynb` — your working copy for guided work and experimentation
 
 ## Goal
 

@@ -6,11 +6,12 @@
 - For each day, create:
   - `dayN.md` for the puzzle story/prompt.
   - `dayN.input.txt` for the puzzle input.
-  - `dayN.ipynb` as the working notebook.
+  - `originals/dayN.ipynb` as the pristine starter notebook.
+  - `dayN.ipynb` as the working notebook copied from `originals/dayN.ipynb`.
 
 ## Notebook structure
 
-- Start each `dayN.ipynb` with:
+- Start each `originals/dayN.ipynb` with:
   - A title heading for the day.
   - One short paragraph summarizing the day's story before solution work.
 - Do not add intro text that says to see prompt/input files.
