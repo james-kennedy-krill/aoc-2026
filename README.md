@@ -39,14 +39,18 @@ For each day `N`, you'll see:
 - `resources/dayN.input.txt` — puzzle input data
 - `originals/dayN.ipynb` — pristine starter template notebook
 - `solutions/dayN.ipynb` — your personal working copy (gitignored)
+- `scripts/sync_notebooks.py` — helper script to copy starter notebooks into `solutions/`
+- `setup.ipynb` — one-click notebook setup runner
 
 ## How to use this repo
 
-1. Copy the starter notebook into `solutions/`:
+1. Run setup once to copy starter notebooks into `solutions/`:
 
    ```bash
-   cp originals/dayN.ipynb solutions/dayN.ipynb
+   python3 scripts/sync_notebooks.py
    ```
+
+   If you prefer notebooks, open `setup.ipynb` and run its setup cell.
 
 2. Open `solutions/dayN.ipynb` for the day you want to solve.
 3. Read the short story summary at the top to get into the theme.
@@ -56,6 +60,11 @@ For each day `N`, you'll see:
 7. Leave `originals/dayN.ipynb` unchanged so everyone has a clean starter template.
 
 `solutions/` is intentionally gitignored, so your notebook runs/notes/outputs stay local by default.
+If you want to refresh local copies from templates later, rerun:
+
+```bash
+python3 scripts/sync_notebooks.py --force
+```
 
 ## Learning approach
 

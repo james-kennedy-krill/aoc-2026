@@ -9,7 +9,7 @@
   - `originals/dayN.ipynb` as the pristine starter notebook.
   - `solutions/dayN.ipynb` as the working notebook copied from `originals/dayN.ipynb`.
 - `solutions/` is gitignored and meant for personal progress/outputs.
-- When prompted to begin a day, copy `originals/dayN.ipynb` to `solutions/dayN.ipynb` and work in the `solutions/` copy.
+- When prompted to begin a day, run `python3 scripts/sync_notebooks.py` to copy notebooks from `originals/` to `solutions/`, then work in `solutions/dayN.ipynb`.
 
 ## Notebook structure
 
