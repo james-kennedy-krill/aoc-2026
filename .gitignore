@@ -1,2 +1,6 @@
 solutions/
 resources/*.input.txt
+.aoc_session
+.aoc-fetch.log
+.private/
+scripts/__pycache__/
