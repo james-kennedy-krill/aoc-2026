@@ -5,7 +5,7 @@
 - This repo is for learning Python through Advent of Code 2026.
 - For each day, create:
   - `resources/dayN.md` for the puzzle story/prompt.
-  - `resources/dayN.input.txt` for the puzzle input.
+  - `resources/dayN.input.txt` for the user's personal puzzle input (local only, gitignored).
   - `originals/dayN.ipynb` as the pristine starter notebook.
   - `solutions/dayN.ipynb` as the working notebook copied from `originals/dayN.ipynb`.
 - `solutions/` is gitignored and meant for personal progress/outputs.
@@ -17,6 +17,7 @@
   - A title heading for the day.
   - One short paragraph summarizing the day's story before solution work.
   - A quick markdown link to the full story file: `[Read full story](../resources/dayN.md)`.
+  - A `SAMPLE_INPUT` variable containing the story's example input for quick testing.
 - Do not add intro text that says to see prompt/input files.
 - Do not add intro text explaining that the notebook is for learning.
 
