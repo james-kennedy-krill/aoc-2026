@@ -2,7 +2,7 @@
 
 Welcome! 🎄🚂  
 This is a notebook-first Advent of Code setup for learning Python one puzzle at a time.  
-Each day includes the full story and a guided notebook so you can code, experiment, and level up as you go.
+Each day includes a short summary, an official puzzle link, and a guided notebook so you can code, experiment, and level up as you go.
 
 ## What you'll need
 
@@ -35,7 +35,7 @@ python -m pip install --upgrade pip
 
 For each day `N`, you'll see:
 
-- `resources/dayN.md` — full puzzle story/prompt
+- `resources/dayN.md` — short local summary + official puzzle link
 - `resources/dayN.input.txt` — your personal puzzle input (local, gitignored)
 - `originals/dayN.ipynb` — pristine starter template notebook
 - `solutions/dayN.ipynb` — your personal working copy (gitignored)
@@ -54,7 +54,7 @@ For each day `N`, you'll see:
 
 2. Open `solutions/dayN.ipynb` for the day you want to solve.
 3. Read the short story summary at the top to get into the theme.
-4. Click **Read full story** to open `resources/dayN.md` if you want the complete narrative.
+4. Click **Read full story** in the notebook to open the official page: `https://adventofcode.com/2026/day/N`.
 5. In the notebook, test with `SAMPLE_INPUT` first (already included in the template).
 6. Add your personal puzzle input either by:
    - pasting it into the notebook variable, or
@@ -64,6 +64,7 @@ For each day `N`, you'll see:
 
 `solutions/` is intentionally gitignored, so your notebook runs/notes/outputs stay local by default.
 `resources/*.input.txt` is also gitignored, so personal puzzle inputs are never committed.
+To respect Advent of Code's request, this repo keeps summaries only and does not store full puzzle text.
 If you want to refresh local copies from templates later, rerun:
 
 ```bash
