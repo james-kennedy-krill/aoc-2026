@@ -71,24 +71,6 @@ If you want to refresh local copies from templates later, rerun:
 python3 scripts/sync_notebooks.py --force
 ```
 
-## Daily auto-fetch (optional)
-
-If you want this repo to auto-fetch each day's puzzle metadata and your personal input:
-
-1. Authenticate once by creating `.aoc_session` from [.aoc_session.example](./.aoc_session.example) and adding your AoC `session` cookie value.
-2. Install the daily cron schedule:
-
-   ```bash
-   bash scripts/install_daily_cron.sh
-   ```
-
-This installs a cron job for **9:05 PM America/New_York**, every day **Dec 1-25**, that runs:
-
-- `scripts/fetch_aoc_daily.py` (fetches official day page + your input via session cookie)
-- `scripts/daily_aoc_update.sh` (commits and pushes tracked summary updates)
-
-The full fetched story and sample input are stored locally in `.private/` (gitignored), while only summary markdown is committed.
-
 ## Learning approach
 
 - Prefer incremental hints and guidance over full solutions.
