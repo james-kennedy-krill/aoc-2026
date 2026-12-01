@@ -1,7 +1,8 @@
 # Advent of Code 2026 — Learn Python by Solving Puzzles
 
-This repository is a notebook-first Advent of Code workflow for people learning Python.  
-Each day includes the puzzle story, input, and a guided notebook you can work through step by step.
+Welcome! 🎄🚂  
+This is a notebook-first Advent of Code setup for learning Python one puzzle at a time.  
+Each day includes the full story, your puzzle input, and a guided notebook so you can code, experiment, and level up as you go.
 
 ## What you'll need
 
@@ -28,11 +29,11 @@ source .venv/bin/activate
 python -m pip install --upgrade pip
 ```
 
-> You usually do not need extra packages for early Advent of Code puzzles.
+> Good news: early Advent of Code puzzles usually need only Python's standard library.
 
 ## Repository layout
 
-For each day `N`:
+For each day `N`, you'll see:
 
 - `dayN.md` — full puzzle story/prompt
 - `dayN.input.txt` — puzzle input data
@@ -42,18 +43,20 @@ For each day `N`:
 ## How to use this repo
 
 1. Open `dayN.ipynb` for the day you want to solve.
-2. Read the short story summary at the top.
-3. Use the **Read full story** link in the notebook to open `dayN.md`.
+2. Read the short story summary at the top to get into the theme.
+3. Click **Read full story** to open `dayN.md` if you want the complete narrative.
 4. Work through the notebook cells and write your own code.
 5. Use `dayN.input.txt` for the real puzzle input.
-6. Keep `originals/dayN.ipynb` unchanged so others always have a clean starter.
+6. Leave `originals/dayN.ipynb` unchanged so everyone has a clean starter template.
 
 ## Learning approach
 
 - Prefer incremental hints and guidance over full solutions.
 - Focus on understanding parsing, data structures, loops, and debugging.
-- Validate on small examples first, then run against the full input.
+- Test with small examples first, then run on the full input.
+- Celebrate small wins — each star is progress. ⭐
 
 ## Contributing
 
-Issues and improvements are welcome. If you add a new day, follow the same file structure so learners get a consistent experience.
+Issues and improvements are welcome!  
+If you add a new day, keep the same file structure so learners get a consistent, friendly experience.
