@@ -14,6 +14,10 @@
   2. Read the private story snapshot and sample input.
   3. Use AI to write a tailored, teaching-focused `originals/dayN.ipynb`.
   4. Run `python3 scripts/sync_notebooks.py` to copy it to `solutions/dayN.ipynb`.
+- When prompted to summarize a completed day, use the `aoc-lesson-summary` skill:
+  1. Read `solutions/dayN.ipynb` and infer the work completed.
+  2. Write a day recap + Python learning points + review/coaching sections tailored to that notebook.
+  3. Run `python3 scripts/update_solution_lesson_summary.py --day N --stdin` to append/update the final reflection cell.
 
 ## Notebook structure
 

@@ -60,7 +60,9 @@ For each day `N`, you'll see:
 - `originals/dayN.ipynb` — pristine starter template notebook
 - `solutions/dayN.ipynb` — your personal working copy (gitignored)
 - `.github/skills/aoc-daily/SKILL.md` — chat workflow for preparing a daily AoC lesson
+- `.github/skills/aoc-lesson-summary/SKILL.md` — chat workflow for end-of-day lesson recap + Python learning points
 - `scripts/sync_notebooks.py` — helper script to copy starter notebooks into `solutions/`
+- `scripts/update_solution_lesson_summary.py` — helper script to append/update day recap cells in `solutions/`
 - `setup.ipynb` — one-click notebook setup runner
 
 ## How to use this repo
@@ -78,6 +80,7 @@ For each day `N`, you'll see:
    - saving it to `resources/dayN.input.txt` (local only; gitignored).
 9. Work through the notebook cells and write your own code.
 10. Leave `originals/dayN.ipynb` unchanged so everyone has a clean starter template.
+11. After you finish a day, ask Copilot to use the `aoc-lesson-summary` skill (for example: "summarize day 2's lessons for me") to append a recap, Python learning points, and review/coaching notes to `solutions/dayN.ipynb`.
 
 `solutions/` is intentionally gitignored, so your notebook runs/notes/outputs stay local by default.
 `resources/*.input.txt` is also gitignored, so personal puzzle inputs are never committed.
