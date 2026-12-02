@@ -124,6 +124,27 @@ def extract_first_code_block(article_html: str) -> str:
     return block.replace("\r\n", "\n").replace("\r", "\n").strip("\n")
 
 
+def extract_program_of_inline_code(article_html: str) -> str:
+    match = re.search(
+        r"program of\s*<code>([^<\n]+)</code>",
+        article_html,
+        flags=re.I,
+    )
+    if not match:
+        return ""
+    token = html.unescape(match.group(1)).strip()
+    if token and all(not ch.isspace() for ch in token):
+        return token
+    return ""
+
+
+def extract_sample_input(article_html: str) -> str:
+    inline_program = extract_program_of_inline_code(article_html)
+    if inline_program:
+        return inline_program
+    return extract_first_code_block(article_html)
+
+
 def normalize_whitespace(value: str) -> str:
     return re.sub(r"\s+", " ", value).strip()
 
@@ -447,7 +468,7 @@ def main() -> int:
         if not articles:
             raise RuntimeError("Could not parse puzzle content from day page.")
 
-        sample_block = extract_first_code_block(articles[0])
+        sample_block = extract_sample_input(articles[0])
         intro_summary = build_intro_summary(articles[0])
         story_snapshot = build_story_snapshot(day, title, articles)
         write_files(
