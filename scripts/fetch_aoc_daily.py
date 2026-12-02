@@ -155,11 +155,15 @@ def question_to_goal_sentence(question: str) -> str:
     q_lower = q.lower()
     if q_lower.startswith("what do you get if "):
         tail = q[len("What do you get if ") :].rstrip("?").strip()
+        if tail.lower().startswith("you "):
+            tail = tail[4:]
         return f"determine {tail}."
     if q_lower.startswith("what is "):
         tail = q[len("What is ") :].rstrip("?").strip()
         return f"find {tail}."
-    return f"answer: {q}"
+    if q.endswith("?"):
+        return f"answer this question: {q}"
+    return "solve Part One."
 
 
 def build_intro_summary(article_html: str) -> str:
