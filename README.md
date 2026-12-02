@@ -21,7 +21,27 @@ cd aoc-2026
 code .
 ```
 
-## Optional: create a virtual environment
+## Recommended: use `uv` for Python + virtual environment
+
+Install `uv` (one-time):
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Create/update this project's virtual environment:
+
+```bash
+uv sync
+```
+
+Run project scripts in the managed environment:
+
+```bash
+uv run python scripts/sync_notebooks.py
+```
+
+If you prefer the classic workflow, this still works:
 
 ```bash
 python3 -m venv .venv
@@ -65,7 +85,7 @@ To respect Advent of Code's request, this repo keeps summaries only and does not
 If you want to refresh local copies from templates later, rerun:
 
 ```bash
-python3 scripts/sync_notebooks.py --force
+uv run python scripts/sync_notebooks.py --force
 ```
 
 ## Learning approach

@@ -7,3 +7,4 @@ resources/*.input.txt
 scripts/__pycache__/
 scripts/daily_aoc_update.sh
 scripts/install_daily_cron.sh
+.venv/
