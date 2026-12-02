@@ -132,17 +132,18 @@ def parse_first_summary(article_html: str) -> str:
     paragraphs = extract_paragraphs(article_html)
     if not paragraphs:
         return "Solve today's puzzle with incremental Python steps."
-    summary = paragraphs[0]
-    if len(summary) > 320:
-        summary = summary[:320].rsplit(" ", 1)[0].rstrip(",.;:") + "..."
-    return summary
+    return paragraphs[0]
 
 
 def extract_goal_question(article_html: str) -> str:
     paragraphs = extract_paragraphs(article_html)
     for paragraph in reversed(paragraphs):
-        if paragraph.endswith("?"):
-            return paragraph
+        if "?" in paragraph:
+            sentences = re.findall(r"[^.?!]*[.?!]", paragraph)
+            questions = [normalize_whitespace(s) for s in sentences if s.strip().endswith("?")]
+            if questions:
+                return questions[-1]
+            return normalize_whitespace(paragraph)
     return ""
 
 
