@@ -39,28 +39,25 @@ For each day `N`, you'll see:
 - `resources/dayN.input.txt` — your personal puzzle input (local, gitignored)
 - `originals/dayN.ipynb` — pristine starter template notebook
 - `solutions/dayN.ipynb` — your personal working copy (gitignored)
+- `.github/skills/aoc-daily/SKILL.md` — chat workflow for preparing a daily AoC lesson
 - `scripts/sync_notebooks.py` — helper script to copy starter notebooks into `solutions/`
 - `setup.ipynb` — one-click notebook setup runner
 
 ## How to use this repo
 
-1. Run setup once to copy starter notebooks into `solutions/`:
+1. Ask Copilot to use the `aoc-daily` skill and begin Day N.
+2. The skill will fetch the puzzle metadata and personal input with your local session auth.
+3. It will read the story privately, build a tailored Python-teaching notebook in `originals/`, and copy it to `solutions/`.
 
-   ```bash
-   python3 scripts/sync_notebooks.py
-   ```
-
-   If you prefer notebooks, open `setup.ipynb` and run its setup cell.
-
-2. Open `solutions/dayN.ipynb` for the day you want to solve.
-3. Read the short story summary at the top to get into the theme.
-4. Click **Read full story** in the notebook to open the official page: `https://adventofcode.com/2026/day/N`.
-5. In the notebook, test with `SAMPLE_INPUT` first (already included in the template).
-6. Add your personal puzzle input either by:
+4. Open `solutions/dayN.ipynb` for the day you want to solve.
+5. Read the short story summary at the top to get into the theme.
+6. Click **Read full story** in the notebook to open the official page: `https://adventofcode.com/2026/day/N`.
+7. In the notebook, test with `SAMPLE_INPUT` first (already included in the template).
+8. Add your personal puzzle input either by:
    - pasting it into the notebook variable, or
    - saving it to `resources/dayN.input.txt` (local only; gitignored).
-7. Work through the notebook cells and write your own code.
-8. Leave `originals/dayN.ipynb` unchanged so everyone has a clean starter template.
+9. Work through the notebook cells and write your own code.
+10. Leave `originals/dayN.ipynb` unchanged so everyone has a clean starter template.
 
 `solutions/` is intentionally gitignored, so your notebook runs/notes/outputs stay local by default.
 `resources/*.input.txt` is also gitignored, so personal puzzle inputs are never committed.

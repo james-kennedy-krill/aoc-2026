@@ -9,7 +9,11 @@
   - `originals/dayN.ipynb` as the pristine starter notebook.
   - `solutions/dayN.ipynb` as the working notebook copied from `originals/dayN.ipynb`.
 - `solutions/` is gitignored and meant for personal progress/outputs.
-- When prompted to begin a day, run `python3 scripts/sync_notebooks.py` to copy notebooks from `originals/` to `solutions/`, then work in `solutions/dayN.ipynb`.
+- When prompted to begin a day, use the `aoc-daily` skill:
+  1. Run `python3 scripts/fetch_aoc_daily.py --year 2026 --day N`.
+  2. Read the private story snapshot and sample input.
+  3. Use AI to write a tailored, teaching-focused `originals/dayN.ipynb`.
+  4. Run `python3 scripts/sync_notebooks.py` to copy it to `solutions/dayN.ipynb`.
 
 ## Notebook structure
 
