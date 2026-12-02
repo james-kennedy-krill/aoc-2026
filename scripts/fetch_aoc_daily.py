@@ -33,6 +33,11 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Fetch and parse, but do not write files.",
     )
+    parser.add_argument(
+        "--refresh-notebook",
+        action="store_true",
+        help="Overwrite originals/dayN.ipynb if it already exists.",
+    )
     return parser.parse_args()
 
 
@@ -127,10 +132,42 @@ def parse_first_summary(article_html: str) -> str:
     paragraphs = extract_paragraphs(article_html)
     if not paragraphs:
         return "Solve today's puzzle with incremental Python steps."
-    return paragraphs[0]
+    summary = paragraphs[0]
+    if len(summary) > 320:
+        summary = summary[:320].rsplit(" ", 1)[0].rstrip(",.;:") + "..."
+    return summary
 
 
-def build_notebook(day: int, title: str, summary: str, sample_input: str, year: int) -> dict:
+def extract_goal_question(article_html: str) -> str:
+    paragraphs = extract_paragraphs(article_html)
+    for paragraph in reversed(paragraphs):
+        if paragraph.endswith("?"):
+            return paragraph
+    return ""
+
+
+def question_to_goal_sentence(question: str) -> str:
+    q = question.strip()
+    if not q:
+        return "solve Part One."
+
+    q_lower = q.lower()
+    if q_lower.startswith("what do you get if "):
+        tail = q[len("What do you get if ") :].rstrip("?").strip()
+        return f"determine {tail}."
+    if q_lower.startswith("what is "):
+        tail = q[len("What is ") :].rstrip("?").strip()
+        return f"find {tail}."
+    return f"answer: {q}"
+
+
+def build_intro_summary(article_html: str) -> str:
+    story_summary = parse_first_summary(article_html)
+    goal_sentence = question_to_goal_sentence(extract_goal_question(article_html))
+    return f"{story_summary} Your task is to {goal_sentence}"
+
+
+def build_notebook(day: int, title: str, intro_summary: str, sample_input: str, year: int) -> dict:
     story_url = f"https://adventofcode.com/{year}/day/{day}"
     sample_value = sample_input.strip("\n")
     if not sample_value:
@@ -144,7 +181,7 @@ def build_notebook(day: int, title: str, summary: str, sample_input: str, year: 
                 "source": [
                     f"# Advent of Code {year} - Day {day}: {title}\n",
                     "\n",
-                    f"{summary}\n",
+                    f"{intro_summary}\n",
                     "\n",
                     f"[Read full story]({story_url})",
                 ],
@@ -284,21 +321,37 @@ def build_notebook(day: int, title: str, summary: str, sample_input: str, year: 
 
 
 def ensure_day_notebook(
-    repo_root: Path, day: int, title: str, summary: str, sample_input: str, year: int, dry_run: bool
+    repo_root: Path,
+    day: int,
+    title: str,
+    intro_summary: str,
+    sample_input: str,
+    year: int,
+    dry_run: bool,
+    refresh_notebook: bool,
 ) -> None:
     originals_notebook = repo_root / "originals" / f"day{day}.ipynb"
     solutions_notebook = repo_root / "solutions" / f"day{day}.ipynb"
 
-    if originals_notebook.exists():
+    existed_before = originals_notebook.exists()
+    if existed_before and not refresh_notebook:
         print(f"Notebook already exists, leaving unchanged: {originals_notebook.relative_to(repo_root)}")
     else:
-        notebook = build_notebook(day=day, title=title, summary=summary, sample_input=sample_input, year=year)
+        notebook = build_notebook(
+            day=day,
+            title=title,
+            intro_summary=intro_summary,
+            sample_input=sample_input,
+            year=year,
+        )
         if dry_run:
-            print(f"[dry-run] Would write: {originals_notebook}")
+            action = "overwrite" if originals_notebook.exists() else "write"
+            print(f"[dry-run] Would {action}: {originals_notebook}")
         else:
             originals_notebook.parent.mkdir(parents=True, exist_ok=True)
             originals_notebook.write_text(json.dumps(notebook, indent=2) + "\n", encoding="utf-8")
-            print(f"Wrote {originals_notebook.relative_to(repo_root)}")
+            verb = "Updated" if existed_before else "Wrote"
+            print(f"{verb} {originals_notebook.relative_to(repo_root)}")
 
     if dry_run:
         print(f"[dry-run] Would sync notebook to: {solutions_notebook}")
@@ -390,7 +443,7 @@ def main() -> int:
             raise RuntimeError("Could not parse puzzle content from day page.")
 
         sample_block = extract_first_code_block(articles[0])
-        summary_text = parse_first_summary(articles[0])
+        intro_summary = build_intro_summary(articles[0])
         story_snapshot = build_story_snapshot(day, title, articles)
         write_files(
             repo_root=repo_root,
@@ -416,10 +469,11 @@ def main() -> int:
             repo_root=repo_root,
             day=day,
             title=title,
-            summary=summary_text,
+            intro_summary=intro_summary,
             sample_input=sample_block,
             year=args.year,
             dry_run=args.dry_run,
+            refresh_notebook=args.refresh_notebook,
         )
 
         print("Fetch complete.")
