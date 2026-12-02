@@ -2,7 +2,8 @@
 
 Today's puzzle is **Fulminating Farmland**.
 
-- Parts available when fetched: 1
+- Parts available: 2
+- Part Two objective: rearrange instructions greedily for maximum travel distance.
 
 Official puzzle page: <https://adventofcode.com/2026/day/2>
 
