@@ -2,7 +2,8 @@
 
 Today's puzzle is **Foggy Forest**.
 
-- Parts available when fetched: 1
+- Parts available: 2
+- Part Two objective: count squares at any rotation, including rotated and grid-aligned squares.
 
 Official puzzle page: <https://adventofcode.com/2026/day/3>
 
