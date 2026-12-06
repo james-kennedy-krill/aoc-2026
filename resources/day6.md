@@ -2,7 +2,7 @@
 
 Today's puzzle is **Obscured Airfield**.
 
-- Parts available when fetched: 1
+- Parts available when fetched: 2
 
 Official puzzle page: <https://adventofcode.com/2026/day/6>
 
