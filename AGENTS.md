@@ -26,6 +26,10 @@
   - One short paragraph summarizing the day's story before solution work.
   - A quick markdown link to the puzzle page: `[Read full story](https://adventofcode.com/2026/day/N)`.
   - A `SAMPLE_INPUT` variable containing the story's example input for quick testing.
+- Prefer explicit input constants over a global sample/personal toggle:
+  - Keep `SAMPLE_INPUT` for examples.
+  - Keep a personal-input constant loaded from `resources/dayN.input.txt` (and optional paste-in constant if useful).
+  - In result cells, call solver functions directly with the intended input, e.g. `part_one(SAMPLE_INPUT)` vs `part_one(PERSONAL_INPUT)`, to avoid rerun-order confusion.
 - Do not add intro text that says to see prompt/input files.
 - Do not add intro text explaining that the notebook is for learning.
 - Do not store full Advent of Code puzzle text in repository files.
@@ -33,4 +37,8 @@
 ## Teaching style
 
 - Provide progressive clues and Python guidance.
+- Typing progression:
+  - Days 1-5: keep core notebooks untyped or lightly/optionally typed for readability.
+  - Days 1-5 may include a companion typed variant when requested.
+  - Day 6 onward: default to explicit Python type annotations for functions/variables in generated code.
 - Do not provide full puzzle answers or full end-to-end solutions unless explicitly requested.

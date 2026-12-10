@@ -56,6 +56,11 @@ Build progressive, beginner-friendly sections:
 - keep answer-producing code incomplete for the user
 - provide a checkpoint against `SAMPLE_INPUT`
 - include a Part Two placeholder until the user solves Part One
+- add a few concise explanatory comments in each generated code section (especially for non-obvious lines like state setup, queue/stack usage, and transition logic), but do not comment every line
+- apply typing progression for teaching:
+  - days 1-5: keep the main notebook untyped or lightly/optionally typed for readability
+  - days 1-5: if helpful/requested, provide a companion typed variant
+  - day 6 onward: default to explicit Python type annotations for function params/returns and key variables
 
 Include:
 
@@ -63,8 +68,13 @@ Include:
 SAMPLE_INPUT = """..."""
 
 PERSONAL_INPUT = """"""  # Optional paste-in; personal input stays local
-USE_SAMPLE = True
 ```
+
+Prefer explicit input variables and direct function calls over a global sample/personal boolean toggle:
+
+- load personal input into a named variable (from `resources/dayN.input.txt`)
+- keep sample and personal inputs separately addressable
+- in later cells, run solver calls directly against the chosen input (for example `part_one(SAMPLE_INPUT)` and `part_one(PERSONAL_INPUT)`) so learners do not need to rerun the entire notebook after flipping a toggle
 
 Avoid full puzzle answers, complete solutions, or direct end-to-end implementation.
 
