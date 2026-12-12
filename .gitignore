@@ -1,10 +1,6 @@
-solutions/
-resources/*.input.txt
 .aoc_session
 .aoc_session.example
 .aoc-fetch.log
 .private/
 scripts/__pycache__/
-scripts/daily_aoc_update.sh
-scripts/install_daily_cron.sh
 .venv/
