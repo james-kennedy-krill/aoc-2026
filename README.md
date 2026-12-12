@@ -6,7 +6,7 @@ Each day includes a short summary, an official puzzle link, and a guided noteboo
 
 ## What you'll need
 
-- Python 3.10+ (Python 3.11+ recommended)
+- Python 3.10+ (Python 3.14 recommended)
 - VS Code
 - VS Code extensions:
   - **Python** (ms-python.python)
